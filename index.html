@@ -263,7 +263,12 @@
 
       <div class="acciones-debajo">
         <button id="btnEnviar" type="button" class="btn-principal">✨ Registrarse Gratis</button>
-        <a id="btnDescargar" href="#descargar" class="btn-descargar">💻 Descargar PC</a>
+        <a
+          id="btnDescargar"
+          href="https://github.com/93andresmed-debug/wanderlu-web/releases/download/v1.0.0/wanderlu_build.rar"
+          class="btn-descargar"
+          download
+        >💻 Descargar PC (Windows)</a>
       </div>
 
       <div id="mensaje" class="msg"></div>
@@ -288,9 +293,8 @@
       mostrarMensaje("¡Correo verificado con éxito! Ya puedes volver a Wanderlu e iniciar sesión con tu correo y contraseña.", false);
     }
 
-    btnDescargar.addEventListener("click", (e) => {
-      e.preventDefault();
-      mostrarMensaje("Próximamente estará disponible el instalador directo aquí. Por ahora abre Wanderlu en tu PC e inicia sesión con tu cuenta.", false);
+    btnDescargar.addEventListener("click", () => {
+      mostrarMensaje("Descargando Wanderlu v1.0.0 (261 MB)... Cuando termine, extrae todo el archivo .rar en una carpeta antes de abrir Wanderlu.exe.", false);
     });
 
     btn.addEventListener("click", async () => {
