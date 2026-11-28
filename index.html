@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wanderlu - Mundo Social 3D</title>
+  <link rel="canonical" href="https://wanderlu.net/" />
+  <meta property="og:title" content="Wanderlu - Mundo Social 3D" />
+  <meta property="og:description" content="Conecta, baila y crea tu estilo en Wanderlu. Personaliza tu avatar 3D y chatea en tiempo real." />
+  <meta property="og:url" content="https://wanderlu.net/" />
+  <meta property="og:image" content="https://wanderlu.net/sala.png" />
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -209,7 +214,7 @@
 </head>
 <body>
   <header>
-    <a href="#" class="logo">Wanderlu</a>
+    <a href="https://wanderlu.net" class="logo">Wanderlu</a>
     <button type="button" class="btn-header" onclick="document.getElementById('nickname').focus()">Crear Cuenta</button>
   </header>
 
@@ -220,7 +225,7 @@
         Un mundo social 3D donde personalizas tu avatar, estrenas pasos de baile en la pista y conversas en tiempo real con amigos.
       </p>
       <div class="marco-imagen">
-        <img src="bavkground.png" alt="Pista de baile en Wanderlu 3D" />
+        <img src="sala.png" alt="Pista de baile en Wanderlu 3D" />
       </div>
     </section>
 
@@ -234,7 +239,7 @@
           <input
             id="nickname"
             type="text"
-            placeholder="Ej: -Zorek-"
+            placeholder="Ej: Alex_24"
             minlength="3"
             maxlength="12"
             required
@@ -265,9 +270,10 @@
         <button id="btnEnviar" type="button" class="btn-principal">✨ Registrarse Gratis</button>
         <a
           id="btnDescargar"
-          href="https://github.com/93andresmed-debug/wanderlu-web/releases/download/v1.0.0/wanderlu_build.rar"
+          href="https://github.com/93andresmed-debug/wanderlu-web/releases/latest"
+          target="_blank"
+          rel="noopener"
           class="btn-descargar"
-          download
         >💻 Descargar PC (Windows)</a>
       </div>
 
@@ -278,6 +284,7 @@
   <script>
     const SUPABASE_URL = "https://bfqxybdtqdhtefkmqykn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_nDXX0rypt-jyIvHzO8zjdA_6mocMwi9";
+    const DOMINIO_OFICIAL = "https://wanderlu.net";
 
     const msg = document.getElementById("mensaje");
     const btn = document.getElementById("btnEnviar");
@@ -290,11 +297,11 @@
     }
 
     if (window.location.hash.includes("access_token") || window.location.search.includes("code=")) {
-      mostrarMensaje("¡Correo verificado con éxito! Ya puedes volver a Wanderlu e iniciar sesión con tu correo y contraseña.", false);
+      mostrarMensaje("¡Correo verificado con éxito! Ya puedes abrir Wanderlu e iniciar sesión con tu correo y contraseña.", false);
     }
 
     btnDescargar.addEventListener("click", () => {
-      mostrarMensaje("Descargando Wanderlu v1.0.0 (261 MB)... Cuando termine, extrae todo el archivo .rar en una carpeta antes de abrir Wanderlu.exe.", false);
+      mostrarMensaje("Abriendo la descarga oficial de Wanderlu para Windows...", false);
     });
 
     btn.addEventListener("click", async () => {
@@ -352,7 +359,7 @@
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: DOMINIO_OFICIAL,
             data: { nickname, genero }
           }
         });
