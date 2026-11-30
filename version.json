@@ -1,4 +1,6 @@
 {
-  "version": "1.0.3",
-  "pck_url": "https://github.com/93andresmed-debug/wanderlu-web/releases/latest/download/wanderlu.pck"
+  "version": "1.1.0",
+  "requires_installer": false,
+  "installer_url": "https://wanderlu.net",
+  "pck_url": ""
 }
